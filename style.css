@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, monospace;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  color: #eef5ff;
+}
+
+.vault {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #ffe6b0, #ffb347, #ff6a88);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero .badge {
+  background: #1e2a3e;
+  backdrop-filter: blur(8px);
+  padding: 0.3rem 0.9rem;
+  border-radius: 60px;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 180, 80, 0.4);
+}
+
+.hero p {
+  margin-top: 0.8rem;
+  color: #aab7d4;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.daily-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 2rem 0 2rem;
+  background: rgba(15, 25, 45, 0.6);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 1.2rem;
+  border-radius: 70px;
+  border: 1px solid rgba(255, 255, 200, 0.15);
+}
+
+.day-btn {
+  background: transparent;
+  border: none;
+  color: #bdd3ff;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 40px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.day-btn:hover {
+  background: #2a3a55;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.day-btn.active {
+  background: #f39c12;
+  color: #0a0f1e;
+  box-shadow: 0 6px 14px rgba(243, 156, 18, 0.3);
+}
+
+.showcase {
+  background: rgba(12, 20, 30, 0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 215, 150, 0.2);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.preview-frame {
+  background: #fefefe;
+  border-bottom: 3px solid #f39c12;
+  min-height: 400px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-content {
+  width: 100%;
+  background: transparent;
+  border-radius: 28px;
+}
+
+.source-section {
+  background: #0b0f17;
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid #2a3348;
+}
+
+.source-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.source-header h3 {
+  font-family: monospace;
+  font-size: 0.9rem;
+  background: #1a2538;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+
+.copy-btn {
+  background: #2c3e66;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-btn:active {
+  transform: scale(0.96);
+  background: #f39c12;
+  color: #0a0a0a;
+}
+
+pre {
+  background: #010409;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #bbf0c3;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  border: 1px solid #2a3348;
+}
+
+.subscribe-gate {
+  background: linear-gradient(145deg, #1e2a3a, #0f1822);
+  border-radius: 2rem;
+  padding: 1.8rem;
+  text-align: center;
+  margin-top: 2rem;
+  border: 1px solid #ffb34740;
+  transition: 0.2s;
+}
+
+.gate-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.gate-sub {
+  color: #b9c7e0;
+  margin-bottom: 1.2rem;
+}
+
+.subscribe-btn {
+  background: #f39c12;
+  border: none;
+  color: #0a0f1e;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 60px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.1s;
+  box-shadow: 0 8px 18px rgba(243, 156, 18, 0.3);
+}
+
+.subscribe-btn:active {
+  transform: scale(0.96);
+}
+
+.unlock-message {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #e6c27a;
+}
+
+footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.7rem;
+  color: #4a6085;
+}
+
+@media (max-width: 700px) {
+  .day-btn {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.7rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+}

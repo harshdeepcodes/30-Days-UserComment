@@ -1,211 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>30 Days Challenge - Built by Your Comments</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff;
-            color: #1a1a1a;
-        }
-
-        /* Dark mode styles */
-        body.dark {
-            background-color: #0a0a0a;
-            color: #f0f0f0;
-        }
-
-        .container {
-            text-align: center;
-            padding: 2rem;
-            border-radius: 1rem;
-            max-width: 90%;
-            width: 600px;
-        }
-
-        h1 {
-            font-size: clamp(1.5rem, 5vw, 2.5rem);
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        /* Dark mode button */
-        .dark-mode-btn {
-            background-color: #1a1a1a;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            margin-top: 1.5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.2s ease, background-color 0.3s ease;
-        }
-
-        body.dark .dark-mode-btn {
-            background-color: #f0f0f0;
-            color: #1a1a1a;
-        }
-
-        .dark-mode-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .dark-mode-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Icon styling */
-        .btn-icon {
-            font-size: 1.2rem;
-        }
-
-        /* Status indicator */
-        .mode-status {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            opacity: 0.7;
-            font-family: monospace;
-        }
-
-        /* Day counter */
-        .day-badge {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            background-color: rgba(0,0,0,0.1);
-            padding: 6px 12px;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            font-family: monospace;
-        }
-
-        body.dark .day-badge {
-            background-color: rgba(255,255,255,0.1);
-        }
-
-        /* Call to action */
-        .cta {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(0,0,0,0.1);
-            font-size: 0.9rem;
-        }
-
-        body.dark .cta {
-            border-top-color: rgba(255,255,255,0.1);
-        }
-
-        .comment-highlight {
-            background-color: #f0f0f0;
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
-            display: inline-block;
-            margin-top: 1rem;
-        }
-
-        body.dark .comment-highlight {
-            background-color: #1f1f1f;
-        }
-
-        a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-
-        body.dark a {
-            color: #66b3ff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Code Vault · Daily Dev Snippets</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="day-badge">⚡ DAY 2 | 30</div>
+<div class="vault">
+  <div class="hero">
+    <h1>📁 CODE VAULT <span>⚡</span></h1>
+    <div class="badge" id="projectCount">✨ loading...</div>
+    <p>⬇️ subscribe to unlock every source code — no spam, just dev fuel.<br>
+    <span>❤️ click subscribe → instant access (no verification, just redirect & unlock)</span></p>
+  </div>
 
-    <div class="container">
-        <h1>🎯 30 Days<br>Your Suggestion Website Build!!!</h1>
-        
-        <div class="comment-highlight">
-            💬 Top comment: @gamemomentsreact - "Add a dark mode button"
-        </div>
+  <!-- day selector (auto-generated) -->
+  <div class="daily-nav" id="dayNav"></div>
 
-        <button class="dark-mode-btn" id="darkModeToggle">
-            <span class="btn-icon">🌙</span>
-            <span id="btnText">Dark Mode</span>
-        </button>
-
-        <div class="mode-status" id="modeStatus">
-            🌞 Currently: Light Mode
-        </div>
-
-        <div class="cta">
-            ⬇️ COMMENT BELOW ⬇️<br>
-            <strong>Day 2:</strong> What should I build next?<br>
-            <small>Most upvoted comment gets coded TOMORROW 🔥</small>
-        </div>
+  <!-- live preview + code area -->
+  <div class="showcase">
+    <div class="preview-frame" id="previewContainer">
+      <div id="livePreview" class="preview-content">
+        <div style="text-align:center; padding:60px;">✨ Select a day to preview</div>
+      </div>
     </div>
+    <div class="source-section">
+      <div class="source-header">
+        <h3>📜 SOURCE CODE (HTML/CSS/JS)</h3>
+        <button class="copy-btn" id="copyCodeBtn">📋 COPY CODE</button>
+      </div>
+      <div id="codeBlockWrapper">
+        <pre id="codeBlock" style="transition: filter 0.2s;">// tap subscribe to reveal code</pre>
+      </div>
+    </div>
+  </div>
 
-    <script>
-        // Dark mode toggle functionality
-        const toggleBtn = document.getElementById('darkModeToggle');
-        const btnText = document.getElementById('btnText');
-        const modeStatus = document.getElementById('modeStatus');
-        const body = document.body;
+  <!-- subscription gate -->
+  <div class="subscribe-gate" id="subscribeGate">
+    <div class="gate-title">🔓 UNLOCK THE VAULT</div>
+    <div class="gate-sub">👇 click below — first subscribe, then full code appears</div>
+    <button class="subscribe-btn" id="subscribeActionBtn">🎯 SUBSCRIBE & UNLOCK CODE</button>
+    <div class="unlock-message" id="unlockMsg">⭐ no verification • redirect then auto-unlock</div>
+  </div>
+  <footer>⚙️ daily update • new snippet every 24h | all projects interactive & ready</footer>
+</div>
 
-        // Check for saved user preference
-        const savedMode = localStorage.getItem('darkMode');
-        
-        if (savedMode === 'enabled') {
-            body.classList.add('dark');
-            updateUI('dark');
-        }
-
-        function updateUI(mode) {
-            if (mode === 'dark') {
-                btnText.textContent = 'Light Mode';
-                modeStatus.innerHTML = '🌙 Currently: Dark Mode';
-                toggleBtn.querySelector('.btn-icon').textContent = '☀️';
-            } else {
-                btnText.textContent = 'Dark Mode';
-                modeStatus.innerHTML = '🌞 Currently: Light Mode';
-                toggleBtn.querySelector('.btn-icon').textContent = '🌙';
-            }
-        }
-
-        function toggleDarkMode() {
-            if (body.classList.contains('dark')) {
-                body.classList.remove('dark');
-                localStorage.setItem('darkMode', 'disabled');
-                updateUI('light');
-            } else {
-                body.classList.add('dark');
-                localStorage.setItem('darkMode', 'enabled');
-                updateUI('dark');
-            }
-        }
-
-        toggleBtn.addEventListener('click', toggleDarkMode);
-
-        // Optional: Log for viewers to see in console
-        console.log('🔥 Day 1 Complete! Dark mode added by comment request');
-        console.log('💬 Comment for Day 2 feature');
-    </script>
+<script src="snippets.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
