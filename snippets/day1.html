@@ -57,16 +57,6 @@
     <p>3D Tilt • Real-time rotation</p>
     <div class="glow"></div>
   </div>
-  <div class="code-block">
-    <pre id="tiltCode">card.addEventListener('mousemove', (e) => {
-  const x = (e.clientX - rect.left) / rect.width;
-  const y = (e.clientY - rect.top) / rect.height;
-  const rotateX = (0.5 - y) * 20;
-  const rotateY = (x - 0.5) * 20;
-  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-});</pre>
-    <button onclick="copyTiltCode()">📋 Copy JS Effect</button>
-  </div>
 </div>
 <script>
   const card = document.getElementById('tiltCard');
