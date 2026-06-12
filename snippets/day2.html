@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whack-a-Mole | Arcade</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+    body {
+      background: #2b5e2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Press Start 2P', monospace, system-ui;
+    }
+    .game-panel {
+      background: #4a2a1a;
+      padding: 2rem;
+      border-radius: 3rem;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 20px;
+      margin: 30px;
+    }
+    .hole {
+      width: 100px;
+      height: 100px;
+      background: #3a2a1a;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: inset 0 10px 8px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      transition: 0.05s linear;
+    }
+    .mole {
+      background: #d4a259;
+      box-shadow: inset 0 0 0 2px #f5cb8b;
+      cursor: pointer;
+      transform: scale(1.05);
+    }
+    .score {
+      color: gold;
+      font-size: 1.5rem;
+      text-shadow: 2px 2px 0 black;
+    }
+    button {
+      background: #ffaa33;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 40px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    pre {
+      background: #111;
+      color: lime;
+      padding: 12px;
+      border-radius: 16px;
+      margin-top: 20px;
+      font-size: 0.65rem;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+<div class="game-panel">
+  <h2 style="color:white;">🐭 WHACK-A-MOLE</h2>
+  <div class="score">SCORE: <span id="scoreDisplay">0</span></div>
+  <div class="grid" id="moleGrid">
+    <div class="hole" data-id="0"></div>
+    <div class="hole" data-id="1"></div>
+    <div class="hole" data-id="2"></div>
+    <div class="hole" data-id="3"></div>
+    <div class="hole" data-id="4"></div>
+    <div class="hole" data-id="5"></div>
+    <div class="hole" data-id="6"></div>
+    <div class="hole" data-id="7"></div>
+    <div class="hole" data-id="8"></div>
+  </div>
+  <button id="resetGameBtn">🔄 New Game</button>
+  
+  <button onclick="copyMoleCode()">📋 Copy Game Logic</button>
+</div>
+<script>
+  let score = 0;
+  let activeMole = null;
+  const holes = document.querySelectorAll('.hole');
+  const scoreSpan = document.getElementById('scoreDisplay');
+  let moleInterval;
+
+  function showMole(index) {
+    if (holes[index].classList.contains('mole')) return;
+    if (activeMole !== null) holes[activeMole].classList.remove('mole');
+    holes[index].classList.add('mole');
+    holes[index].innerHTML = '🐭';
+    activeMole = index;
+  }
+  function hideMole(index) {
+    if (holes[index]) {
+      holes[index].classList.remove('mole');
+      holes[index].innerHTML = '';
+      if (activeMole === index) activeMole = null;
+    }
+  }
+  function startGame() {
+    if (moleInterval) clearInterval(moleInterval);
+    moleInterval = setInterval(() => {
+      const rand = Math.floor(Math.random() * 9);
+      showMole(rand);
+      setTimeout(() => hideMole(rand), 700);
+    }, 1000);
+  }
+  function whack(index) {
+    if (holes[index].classList.contains('mole')) {
+      score++;
+      scoreSpan.innerText = score;
+      holes[index].classList.remove('mole');
+      holes[index].innerHTML = '💥';
+      setTimeout(() => { if(holes[index] && !holes[index].classList.contains('mole')) holes[index].innerHTML = ''; }, 150);
+      if (activeMole === index) activeMole = null;
+    }
+  }
+  holes.forEach((hole, idx) => {
+    hole.addEventListener('click', () => whack(idx));
+  });
+  document.getElementById('resetGameBtn').addEventListener('click', () => {
+    score = 0;
+    scoreSpan.innerText = '0';
+    if (activeMole !== null) hideMole(activeMole);
+    clearInterval(moleInterval);
+    startGame();
+  });
+  startGame();
+  function copyMoleCode() {
+    navigator.clipboard.writeText(`setInterval(() => {
+  let rand = Math.floor(Math.random() * 9);
+  document.querySelectorAll('.hole')[rand].classList.add('mole');
+  setTimeout(() => removeMole(rand), 700);
+}, 1000);`);
+    alert('Whack-a-mole logic copied');
+  }
+</script>
+</body>
+</html>
